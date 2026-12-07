@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IABastct — Abasto inteligente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --sidebar: #1B1917;
+    --sidebar-hover: #2C2825;
+    --paper: #FFFFFF;
+    --ink: #1C1917;
+    --muted: #68615B;
+    --line: #E2DDD5;
+    --accent: #D97706;
+    --accent-soft: #FEF3C7;
+    --bad: #B91C1C;
+    --good: #15803D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.55 "IBM Plex Sans", system-ui, sans-serif;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Barra lateral izquierda */
+  .sidebar {
+    width: 248px;
+    background: var(--sidebar);
+    color: #F5F5F4;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px 24px;
+    border-bottom: 1px solid #2E2A27;
+    margin-bottom: 20px;
+  }
+  .brand-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #1B1917;
+    font: 800 18px "Bricolage Grotesque", sans-serif;
+    display: grid;
+    place-items: center;
+  }
+  .brand-name {
+    font: 800 20px "Bricolage Grotesque", sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #D6D3D1;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav a:hover {
+    background: var(--sidebar-hover);
+    color: #FFFFFF;
+  }
+  .nav a.active {
+    background: var(--sidebar-hover);
+    color: #FFFFFF;
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  .nav svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sidebar-footer {
+    border-top: 1px solid #2E2A27;
+    padding-top: 14px;
+  }
+  .sidebar-footer a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #A8A29E;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+  }
+  .sidebar-footer a:hover {
+    background: var(--sidebar-hover);
+    color: #FCA5A5;
+  }
+  .sidebar-footer svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Área principal */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px 32px 64px;
+  }
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  h1 {
+    font: 800 clamp(28px, 4.5vw, 42px)/1.08 "Bricolage Grotesque", system-ui, sans-serif;
+    margin: 0 0 10px;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    color: var(--muted);
+    margin: 0 0 28px;
+    max-width: 58ch;
+  }
+  .search-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(28, 25, 23, 0.03);
+  }
+  textarea {
+    width: 100%;
+    min-height: 96px;
+    padding: 14px;
+    font: inherit;
+    color: inherit;
+    background: var(--bg);
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    resize: vertical;
+    transition: border-color 0.15s;
+  }
+  textarea:focus {
+    border-color: var(--ink);
+  }
+  textarea:focus-visible, button:focus-visible {
+    outline: 3px solid var(--accent-soft);
+    outline-offset: 2px;
+  }
+  .row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  button {
+    font: 600 15px "IBM Plex Sans", sans-serif;
+    background: var(--ink);
+    color: #FFFFFF;
+    border: 0;
+    padding: 11px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  button:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+  button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+  }
+  .ej {
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 10px 14px;
+    font-weight: 500;
+    font-size: 14px;
+  }
+  .nota {
+    margin-top: 28px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--accent);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(28, 25, 23, 0.04);
+  }
+  .nota h2 {
+    font: 800 22px "Bricolage Grotesque", sans-serif;
+    margin: 0 0 10px;
+  }
+  .exp {
+    margin: 0 0 22px;
+    max-width: 72ch;
+    color: #36312D;
+  }
+  .tabla { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+    font-size: 15px;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    padding: 10px 10px 10px 0;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  td {
+    padding: 14px 10px 14px 0;
+    border-bottom: 1px dashed var(--line);
+    vertical-align: top;
+  }
+  td.n, th.n {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .loc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .chip {
+    display: inline-block;
+    font-size: 12.5px;
+    padding: 2px 9px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    margin-top: 5px;
+    font-weight: 500;
+  }
+  .chip.ok {
+    color: var(--good);
+    border-color: #BBF7D0;
+    background: #F0FDF4;
+  }
+  .chip.warn {
+    color: var(--bad);
+    border-color: #FECACA;
+    background: #FEF2F2;
+  }
+  .totales {
+    margin-top: 20px;
+    margin-left: auto;
+    max-width: 360px;
+  }
+  .totales div {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    color: var(--muted);
+  }
+  .totales .gran {
+    font: 800 24px "Bricolage Grotesque", sans-serif;
+    color: var(--ink);
+    border-top: 1.5px solid var(--ink);
+    margin-top: 8px;
+    padding-top: 10px;
+  }
+  .msg {
+    margin-top: 24px;
+    padding: 14px 16px;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 8px;
+    color: var(--bad);
+  }
+  .nota small {
+    display: block;
+    margin-top: 20px;
+    color: var(--muted);
+  }
+
+  /* Responsivo para pantallas pequeñas */
+  @media (max-width: 760px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; padding: 14px 16px; }
+    .brand { padding-bottom: 12px; margin-bottom: 12px; }
+    .nav { flex-direction: row; overflow-x: auto; }
+    .sidebar-footer { border-top: 0; padding-top: 8px; }
+    .content { padding: 24px 16px 48px; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-badge">I</div>
+    <span class="brand-name">IABastct</span>
+  </div>
+
+  <nav class="nav" aria-label="Menú principal">
+    <a href="#buscar" class="active">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      Buscar
+    </a>
+    <a href="#historial">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+      Historial
+    </a>
+    <a href="#favoritos">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Favoritos
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a href="#salir">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Cerrar sesión
+    </a>
+  </div>
+</aside>
+
+<div class="content">
+  <main>
+    <h1>Compra de insumos, sin perseguir proveedores</h1>
+    <p class="sub">Escribe lo que necesitas y tu presupuesto. Compara precio, entrega y cumplimiento, y te explica por qué recomienda cada opción.</p>
+
+    <div class="search-card">
+      <label for="q" class="sub" style="display:block;margin-bottom:8px;font-weight:500;color:var(--ink)">¿Qué necesitas comprar?</label>
+      <textarea id="q">Necesito 50 kg de mantequilla, 100 kg de harina de trigo, 40 kg de azúcar y 2 cajas de huevo. Presupuesto de $30,000.</textarea>
+      <div class="row">
+        <button id="go">Buscar proveedores</button>
+        <button class="ej" type="button" id="ej">Probar otro ejemplo</button>
+      </div>
+    </div>
+
+    <div id="out"></div>
+  </main>
+</div>
+
+<script>
+  // Pega aquí la Production URL de tu nodo Webhook en n8n
+  const N8N_WEBHOOK_URL = "https://patgo399.app.n8n.cloud/webhook-test/95ce67cb-81df-41f0-9a46-7e4a87f3648c";
+
+  const $ = (id) => document.getElementById(id);
+  const mxn = (n) => n.toLocaleString("es-MX", { style:"currency", currency:"MXN", maximumFractionDigits:0 });
+  const ejemplos = [
+    "Necesito 50 kg de mantequilla, 100 kg de harina de trigo, 40 kg de azúcar y 2 cajas de huevo. Presupuesto de $30,000.",
+    "Quiero 20 kg de chocolate semiamargo, máximo $4,000 por Ecatepec o Tlalnepantla.",
+    "Quiero 20 kg de chocolate semiamargo y 30 kg de mantequilla, máximo $9,000.",
+  ];
+  let ei = 0;
+  $("ej").onclick = () => { ei = (ei + 1) % ejemplos.length; $("q").value = ejemplos[ei]; };
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function render(d) {
+    const out = $("out"); out.replaceChildren();
+    if (d.error) { out.append(el("p", "msg", d.error)); return; }
+
+    const nota = el("section", "nota");
+    nota.append(el("h2", "", "Tu mejor compra"));
+    nota.append(el("p", "exp", d.explicacion));
+
+    const wrap = el("div", "tabla"), t = el("table");
+    const head = el("tr");
+    ["Producto", "Proveedor", "Precio", "Entrega", "Total"].forEach((h, i) => head.append(el("th", i >= 2 && i !== 3 ? "n" : "", h)));
+    t.append(head);
+
+    d.filas.forEach((f) => {
+      const tr = el("tr");
+      tr.append(el("td", "", `${f.producto} (${f.cantidad} ${f.unidad})`));
+      if (f.sin_opcion) {
+        const td = el("td"); td.colSpan = 4; td.append(el("span", "chip warn", "Sin proveedores que cumplan los filtros."));
+        tr.append(td); t.append(tr); return;
+      }
+      const prov = el("td");
+      prov.append(el("div", "", f.proveedor));
+      if (f.zona) prov.append(el("div", "loc", `📍 ${f.zona}`));
+      const cumple = f.n_resenas ? `${Math.round(f.cumplimiento * 100)}% cumple (${f.n_resenas} reseñas)` : "Sin reseñas aún";
+      prov.append(el("span", "chip " + (f.cumplimiento >= 0.8 ? "ok" : ""), cumple));
+      if (f.desactualizado) prov.append(el("div", "chip warn", `Precio de hace ${f.dias_datos} días`));
+      tr.append(prov);
+      tr.append(el("td", "n", mxn(f.precio)));
+      tr.append(el("td", "", f.dias_entrega === 1 ? "1 día" : `${f.dias_entrega} días`));
+      tr.append(el("td", "n", mxn(f.total)));
+      t.append(tr);
+    });
+    wrap.append(t); nota.append(wrap);
+
+    const tot = el("div", "totales");
+    const linea = (a, b, cls) => { const r = el("div", cls); r.append(el("span", "", a), el("span", "", b)); tot.append(r); };
+    if (d.presupuesto) linea("Presupuesto", mxn(d.presupuesto));
+    if (d.total_mas_barato < d.total) linea("Opción más barata (sin considerar cumplimiento)", mxn(d.total_mas_barato));
+    linea(d.dentro_presupuesto === false ? "Total (rebasa el presupuesto)" : "Total", mxn(d.total), "gran");
+    nota.append(tot);
+    nota.append(el("small", "", "Revisa la recomendación antes de pedir. La plataforma compara; la compra la haces directamente con el proveedor."));
+    out.append(nota);
+  }
+
+  $("go").onclick = async () => {
+    const b = $("go"); b.disabled = true; b.textContent = "Buscando…";
+    try {
+      const r = await fetch(N8N_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mensaje: $("q").value }),
+      });
+      render(await r.json());
+    } catch (e) {
+      render({ error: "No se pudo conectar con n8n. Revisa la URL del Webhook y que el flujo esté activo." });
+    } finally { b.disabled = false; b.textContent = "Buscar proveedores"; }
+  };
+</script>
+</body>
+</html>
