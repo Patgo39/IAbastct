@@ -364,10 +364,11 @@
     <div id="out"></div>
   </main>
 </div>
-
+<script src="config.js"></script>
 <script>
-  // Pega aquí la Production URL de tu nodo Webhook en n8n
-  const N8N_WEBHOOK_URL = "https://n8n-it2v.srv1803922.hstgr.cloud/webhook-test/521c1e62-0efe-47b4-85f9-620c2c514ad8";
+
+
+  const N8N_WEBHOOK_URL = window.APP_CONFIG.N8N_WEBHOOK_URL;
 
   const $ = (id) => document.getElementById(id);
   const mxn = (n) => n.toLocaleString("es-MX", { style:"currency", currency:"MXN", maximumFractionDigits:0 });
